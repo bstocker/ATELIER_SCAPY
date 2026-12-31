@@ -1,0 +1,21 @@
+# Exercice 1 : construire une trame, couche par couche
+# Répondez après les deux-points.
+
+# L'adresse du nœud 2. Ne la changez que si vous travaillez sur lab-boris.fr.
+ip_noeud2: "10.0.45.5"
+
+# Question 1. Dans trame.show(), les titres entre ### [ et ] ### sont les couches de la trame.
+# Écrivez les trois noms, du premier au dernier. Exemple d'écriture : [ARP, DNS, UDP]
+couches: []
+
+# Question 2. Dans reponse.show(), couche Ethernet, ligne « src » : quelle est l'adresse MAC du nœud 2 ?
+# Exemple d'écriture : "02:42:0a:00:2d:99"   (gardez les guillemets)
+mac_noeud2: ""
+
+# Question 3. Dans reponse.show(), couche ICMP, ligne « type » : quel mot est écrit ?
+# Exemple d'écriture : echo-request
+type_icmp: ""
+
+# Question 4. Vous n'avez jamais donné l'adresse MAC du nœud 2 à Scapy. Quel protocole l'a trouvée ?
+# Attendu : un sigle de trois lettres.
+protocole: ""

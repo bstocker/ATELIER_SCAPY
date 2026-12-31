@@ -1,0 +1,16 @@
+# Exercice 4 : usurper une adresse MAC
+# Répondez après les deux-points. Gardez les guillemets autour des adresses MAC.
+
+# Question 1. Sur le nœud 4, étape 2 : quelle est son adresse MAC au départ ?
+# Regardez la ligne « link/ether ». Exemple d'écriture : "02:42:0a:00:2d:99"
+mac_avant: ""
+
+# Question 2. Sur le nœud 4, étape 6 : quelle est son adresse MAC à la fin ?
+mac_apres: ""
+
+# Question 3. Sur le nœud 1, étape 7 : quelles adresses IP affichent la même MAC ?
+# Exemple d'écriture : ["10.0.45.98", "10.0.45.99"]
+ip_en_double: []
+
+# Question 4. Le script de l'exercice 3 vous a-t-il prévenu tout seul du problème ? Répondez oui ou non.
+script_a_prevenu: ""

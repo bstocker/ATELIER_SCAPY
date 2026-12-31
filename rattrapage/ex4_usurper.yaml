@@ -1,0 +1,5 @@
+# Exercice 4 : solution
+mac_avant: "02:42:0a:00:2d:07"
+mac_apres: "02:42:0a:00:2d:06"
+ip_en_double: ["10.0.45.6", "10.0.45.7"]
+script_a_prevenu: non
