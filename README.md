@@ -30,6 +30,10 @@ make labo
 
 `make labo` crée ces machines dans votre Codespace. Chacune a sa carte réseau `eth0`.
 
+![Schéma du laboratoire : dans le Codespace, quatre nœuds et une passerelle sont reliés par un commutateur, sans accès à Internet](docs/laboratoire.svg)
+
+Le nœud 4 est en pointillés : il n'existe pas au départ. Vous le brancherez à l'exercice 4, avec `make pirate`.
+
 | Machine | Adresse IP | Rôle | Pour y entrer |
 |---|---|---|---|
 | Nœud 1 | 10.0.45.4 | Votre poste | `make noeud N=1` |
