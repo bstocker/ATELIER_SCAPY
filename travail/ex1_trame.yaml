@@ -1,9 +1,6 @@
 # Exercice 1 : construire une trame, couche par couche
 # Répondez après les deux-points.
 
-# L'adresse du nœud 2. Ne la changez que si vous travaillez sur lab-boris.fr.
-ip_noeud2: "10.0.45.5"
-
 # Question 1. Dans trame.show(), les titres entre ### [ et ] ### sont les couches de la trame.
 # Écrivez les trois noms, du premier au dernier. Exemple d'écriture : [ARP, DNS, UDP]
 couches: []

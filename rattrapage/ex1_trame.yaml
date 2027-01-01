@@ -1,5 +1,4 @@
 # Exercice 1 : solution
-ip_noeud2: "10.0.45.5"
 couches: [Ethernet, IP, ICMP]
 mac_noeud2: "02:42:0a:00:2d:05"
 type_icmp: echo-reply

@@ -329,37 +329,6 @@ git add . && git commit -m "Fin de l'atelier" && git push
 
 ---
 
-<details><summary>🧪 Solution de secours : faire l'atelier sur lab-boris.fr</summary>
-
-Si les Codespaces ne marchent pas, utilisez le laboratoire numérique. Les scripts sont les mêmes, seules les adresses changent.
-
-1. Ouvrez [lab-boris.fr](http://lab-boris.fr/) et cliquez trois fois sur **+ ADD NEW INSTANCE**. L'adresse IP de chaque nœud est affichée en haut.
-2. Sur le nœud 1, installez Scapy, une commande à la fois :
-
-```bash
-git clone --depth 1 https://github.com/secdev/scapy.git ~/scapy
-```
-
-3. Toujours sur le nœud 1, récupérez votre dépôt (remplacez l'adresse par la vôtre), puis entrez dans son dossier avec `cd` :
-
-```bash
-git clone https://github.com/VOTRE-COMPTE/VOTRE-DEPOT.git
-```
-
-4. Indiquez à Python où est Scapy. À refaire dans chaque nouveau terminal :
-
-```bash
-export PYTHONPATH=~/scapy
-```
-
-5. Remplacez les adresses du laboratoire par les vôtres : `CIBLE` dans l'exercice 2, `RESEAU` dans l'exercice 3, `ip_noeud2` dans l'exercice 1.
-6. Exercice 1 : au lieu de `scapy`, lancez `~/scapy/run_scapy`. Exercice 4 : au lieu de `make pirate`, ajoutez une quatrième instance.
-
-`make check` ne tourne pas sur ce laboratoire. Complétez les fichiers sur le site de GitHub, récupérez-les sur le nœud 1 avec `git pull`,
-et lisez le résultat dans l'onglet **Actions**. Les ports ouverts et le nombre de machines peuvent être différents. Pour coller dans le terminal : **Ctrl+Maj+V** dans Chrome,
-**Maj+Inser** dans Firefox.
-</details>
-
 <details><summary>💻 Je n'ai que mon VS Code</summary>
 
 `make labo` a besoin de Linux. Avec Docker Desktop et l'extension **Dev Containers**, ouvrez le dossier puis choisissez

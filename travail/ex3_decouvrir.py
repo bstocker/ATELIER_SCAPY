@@ -6,7 +6,7 @@ import sys
 
 from scapy.all import ARP, Ether, srp
 
-# Le réseau du laboratoire. Ne le changez que si vous travaillez sur lab-boris.fr.
+# Le réseau du laboratoire.
 RESEAU = "10.0.45.0/24"
 
 

@@ -5,7 +5,6 @@ Les contrôles n'envoient aucune trame : ils donnent de fausses réponses aux fo
 from __future__ import annotations
 
 import logging
-import re
 import sys
 import types
 
@@ -16,7 +15,6 @@ from scapy.all import ARP, ICMP, IP, TCP, Ether, rdpcap  # noqa: E402
 
 sys.path.insert(0, str(TRAVAIL))   # l'exercice 5 importe l'exercice 3
 MAC = lambda fin: f"02:42:0a:00:2d:{fin:02x}"
-EST_MAC = re.compile(r"[0-9a-f]{2}(:[0-9a-f]{2}){5}")
 
 
 def travail(n) -> dict:
@@ -53,10 +51,8 @@ def appel(r, m, nom: str, *args):
 
 def ex1(r) -> None:
     d = travail(1)
-    ip, mac = str(d.get("ip_noeud2")).strip(), mot(d.get("mac_noeud2"))
-    attendu = mac == MAC(5) if ip == "10.0.45.5" else bool(EST_MAC.fullmatch(mac))
     r.verifie([mot(c) for c in liste(d.get("couches"))] == ["ethernet", "ip", "icmp"], "Q1 : relisez trame.show(). Les trois titres sont entre ### [ et ] ###, dans cet ordre.")
-    r.verifie(attendu, "Q2 : dans reponse.show(), prenez la ligne « src » de la couche Ethernet, pas « dst ».")
+    r.verifie(mot(d.get("mac_noeud2")) == MAC(5), "Q2 : dans reponse.show(), prenez la ligne « src » de la couche Ethernet, pas « dst ».")
     r.verifie(mot(d.get("type_icmp")) == "echo-reply", "Q3 : prenez la ligne « type » de la couche ICMP, dans la réponse et non dans la trame envoyée.")
     r.verifie(mot(d.get("protocole")) == "arp", "Q4 : ce protocole demande « qui possède cette adresse IP ? ». Il est dans la diapositive de vocabulaire.")
     r.info("Une trame est un empilement : chaque couche transporte la suivante.")
@@ -79,7 +75,7 @@ def ex2(r) -> None:
                                 (base / TCP(flags="RA"), "ferme", "avec RST-ACK"), (base / ICMP(type=3), "filtre", "avec une réponse sans couche TCP")):
         r.verifie(mot(appel(r, m, "interpreter", reponse)) == voulu, f"Étape B : {cas}, interpreter ne renvoie pas le bon mot.")
     noeud2, google = set(getattr(m, "OUVERTS_NOEUD2", [])), set(getattr(m, "OUVERTS_GOOGLE", []))
-    r.verifie(noeud2 == {22, 80} or (getattr(m, "CIBLE", "") != "10.0.45.5" and noeud2), "Étape C : notez dans OUVERTS_NOEUD2 les ports affichés « ouvert » pour le nœud 2.")
+    r.verifie(noeud2 == {22, 80}, "Étape C : notez dans OUVERTS_NOEUD2 les ports affichés « ouvert » pour le nœud 2.")
     r.verifie(443 in google and google <= {53, 80, 443}, "Étape D : lancez le scan de 8.8.8.8 depuis le terminal du Codespace, puis notez les ports ouverts dans OUVERTS_GOOGLE.")
     r.info("Un port fermé répond non. Un port filtré ne répond pas.")
 
@@ -101,7 +97,7 @@ def ex3(r) -> None:
     rendu = appel(r, m, "relever", reponses(*couples))
     r.verifie([tuple(c) for c in rendu or []] == couples, "Étape B : relever doit renvoyer un couple (IP, MAC) par réponse. Exemple : [(\"10.0.45.5\", \"02:42:...\")].")
     n = getattr(m, "NOMBRE_ADRESSES", 0)
-    r.verifie(n == 3 or (getattr(m, "RESEAU", "") != "10.0.45.0/24" and n), "Étape C : lancez le script sur le nœud 1 et comptez les lignes « IP ». Le nœud 4 ne doit pas encore être branché.")
+    r.verifie(n == 3, "Étape C : lancez le script sur le nœud 1 et comptez les lignes « IP ». Le nœud 4 ne doit pas encore être branché.")
     r.verifie(not vide(getattr(m, "POURQUOI_PAS_NOEUD1", "")), "Étape D : ajoutez votre explication, en une phrase.")
     r.info("Une question ARP part à tout le monde, et chacun répond pour lui-même.")
 
@@ -109,14 +105,9 @@ def ex3(r) -> None:
 def ex4(r) -> None:
     d = travail(4)
     avant, apres, ips = mot(d.get("mac_avant")), mot(d.get("mac_apres")), {str(i).strip() for i in liste(d.get("ip_en_double"))}
-    if ips and not any(i.startswith("10.0.45.") for i in ips):      # atelier fait sur lab-boris.fr : autres adresses
-        r.verifie(bool(EST_MAC.fullmatch(avant)), "Q1 : recopiez l'adresse MAC de départ du nœud 4.")
-        r.verifie(bool(EST_MAC.fullmatch(apres)) and apres != avant, "Q2 : la MAC d'arrivée doit être celle du nœud 3, différente de celle de départ.")
-        r.verifie(len(ips) == 2, "Q3 : écrivez les deux adresses IP qui affichent la même MAC.")
-    else:
-        r.verifie(avant == MAC(7), "Q1 : c'est la valeur après « link/ether », avant votre modification. Pour la revoir : make labo, puis make pirate.")
-        r.verifie(apres == MAC(6), "Q2 : le nœud 4 doit porter la même MAC que le nœud 3. Refaites les étapes 3 à 6.")
-        r.verifie(ips == {"10.0.45.6", "10.0.45.7"}, "Q3 : relancez l'exercice 3 sur le nœud 1, puis cherchez deux lignes avec la même MAC.")
+    r.verifie(avant == MAC(7), "Q1 : c'est la valeur après « link/ether », avant votre modification. Pour la revoir : make labo, puis make pirate.")
+    r.verifie(apres == MAC(6), "Q2 : le nœud 4 doit porter la même MAC que le nœud 3. Refaites les étapes 3 à 6.")
+    r.verifie(ips == {"10.0.45.6", "10.0.45.7"}, "Q3 : relancez l'exercice 3 sur le nœud 1, puis cherchez deux lignes avec la même MAC.")
     r.verifie(mot(d.get("script_a_prevenu")) == "non", "Q4 : le script a-t-il écrit un avertissement, ou avez-vous dû comparer les lignes vous-même ?")
     r.info("Une adresse MAC se change en trois commandes : elle ne prouve pas une identité.")
 

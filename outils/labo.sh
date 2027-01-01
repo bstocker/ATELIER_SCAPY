@@ -37,7 +37,7 @@ detruire() {
 labo() {
   detruire
   if ! ip netns add commutateur 2>/dev/null; then
-    echo "Impossible de créer le réseau ici. Ouvrez l'atelier dans un Codespace, ou utilisez lab-boris.fr (fin du README)."
+    echo "Impossible de créer le réseau ici. Ouvrez l'atelier dans un Codespace (voir le début du README)."
     exit 1
   fi
   ip netns exec commutateur sysctl -qw net.ipv6.conf.all.disable_ipv6=1 2>/dev/null || true

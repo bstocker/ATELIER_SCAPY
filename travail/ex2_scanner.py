@@ -7,7 +7,7 @@ import sys
 
 from scapy.all import IP, TCP, sr1
 
-# L'adresse du nœud 2. Ne la changez que si vous travaillez sur lab-boris.fr.
+# L'adresse du nœud 2.
 CIBLE = "10.0.45.5"
 PORTS = [22, 80, 443, 8080]
 
