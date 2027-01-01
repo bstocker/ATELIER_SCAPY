@@ -19,18 +19,25 @@ def construire(cible, port):
 
 
 def interpreter(reponse):
-    """Étape B. Renvoie "ouvert", "fermé" ou "filtré" selon la réponse reçue."""
-    # À COMPLÉTER : trois cas
-    #   - aucune réponse (None), ou une réponse sans couche TCP   -> "filtré"
-    #   - drapeaux SYN-ACK, soit 0x12                             -> "ouvert"
-    #   - drapeaux RST-ACK, soit 0x14                             -> "fermé"
-    return None
+    """Étape B. Traduit la réponse reçue en un mot : "filtré", "ouvert" ou "fermé"."""
+    # Cas 1, déjà écrit : pas de réponse, ou une réponse sans couche TCP
+    if reponse is None or not reponse.haslayer(TCP):
+        return "filtré"
+    drapeaux = reponse[TCP].flags
+    # Cas 2 : SYN-ACK (0x12), la machine accepte la connexion
+    if drapeaux == 0x12:
+        return "?"                      # À COMPLÉTER : remplacez le ? par le bon mot
+    # Cas 3 : RST-ACK (0x14), la machine refuse la connexion
+    # À COMPLÉTER : écrivez ce cas sur le modèle du cas 2
 
 
 def scanner(cible, ports):
     """Déjà écrit : envoie un paquet par port et renvoie {port: état}."""
     if construire(cible, 80) is None:
         sys.exit("L'étape A n'est pas terminée : construire ne renvoie rien.")
+    for drapeaux, cas in ((0x12, "cas 2"), (0x14, "cas 3")):
+        if interpreter(IP() / TCP(flags=drapeaux)) in (None, "?"):
+            sys.exit(f"L'étape B n'est pas terminée : complétez le {cas} dans interpreter.")
     return {port: interpreter(sr1(construire(cible, port), timeout=1, verbose=0)) for port in ports}
 
 

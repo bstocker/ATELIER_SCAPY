@@ -133,7 +133,16 @@ make check EX=1
 
 **Étape A.** Complétez `construire` : une couche IP vers `cible`, puis une couche TCP vers `port` avec le drapeau `"S"`.
 
-**Étape B.** Complétez `interpreter` : `"ouvert"`, `"fermé"` ou `"filtré"`.
+**Étape B.** Complétez `interpreter`. Cette fonction lit la réponse du serveur et la traduit en un mot :
+
+| Cas | Réponse du serveur | Ce que cela veut dire | Mot à renvoyer |
+|---|---|---|---|
+| 1, déjà écrit | Aucune, ou sans couche TCP | Un pare-feu se tait | `"filtré"` |
+| 2 | SYN-ACK, soit `0x12` | « Entrez » : un service écoute | `"ouvert"` |
+| 3 | RST-ACK, soit `0x14` | « Il n'y a personne ici » | `"fermé"` |
+
+- **Cas 2 :** remplacez le `?` par le bon mot.
+- **Cas 3 :** écrivez-le sur le modèle du cas 2, en deux lignes.
 
 **Étape C.** Lancez le script **sur le nœud 1**, puis notez les ports ouverts dans `OUVERTS_NOEUD2` :
 
@@ -159,8 +168,7 @@ make check EX=2
 <details><summary>💡 Indices</summary>
 
 - Un paquet IP / UDP vers le port 53 s'écrit `IP(dst="10.0.45.5") / UDP(dport=53)`. Adaptez-le à TCP, et ajoutez `flags="S"`.
-- `reponse.haslayer(TCP)` dit si la réponse a une couche TCP. `reponse[TCP].flags == 0x12` compare ses drapeaux.
-- Commencez par le cas `reponse is None` : une réponse vide n'a pas de couche à lire.
+- Cas 3 : copiez les deux lignes `if` et `return` du cas 2, puis changez le nombre et le mot. Gardez le même décalage à gauche.
 - `Operation not permitted` : vous avez lancé le script dans le Codespace sans `sudo`.
 </details>
 

@@ -30,6 +30,8 @@ def scanner(reseau):
     if construire(reseau) is None:
         sys.exit("L'étape A n'est pas terminée : construire ne renvoie rien.")
     reponses, _ = srp(construire(reseau), iface="eth0", timeout=2, verbose=0)
+    if len(reponses) and not relever(reponses):
+        sys.exit(f"{len(reponses)} réponses reçues, mais l'étape B n'est pas terminée : relever renvoie une liste vide.")
     return relever(reponses)
 
 

@@ -3,6 +3,7 @@
 Sur le nœud 1 :  python3 travail/ex5_detecteur.py
 """
 import json
+import sys
 from pathlib import Path
 
 from ex3_decouvrir import RESEAU, scanner
@@ -29,6 +30,10 @@ def suspectes(ip_par_mac, autorisees):
 if __name__ == "__main__":
     releve = scanner(RESEAU)
     print(f"{len(releve)} réponses reçues sur {RESEAU}")
+    if releve and not regrouper(releve):
+        sys.exit("L'étape A n'est pas terminée : regrouper renvoie un dictionnaire vide.")
+    if not suspectes({"exemple": ["10.0.45.98", "10.0.45.99"]}, set()):
+        sys.exit("L'étape B n'est pas terminée : suspectes ne garde pas une MAC qui porte deux adresses IP.")
     alertes = suspectes(regrouper(releve), MAC_AUTORISEES)
     for mac, ips in alertes.items():
         print(f"  ALERTE : la MAC {mac} est utilisée par {', '.join(ips)}")
