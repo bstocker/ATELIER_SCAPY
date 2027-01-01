@@ -35,7 +35,7 @@ def interpreter(reponse):
 def scanner(cible, ports):
     """Déjà écrit : envoie un paquet par port et renvoie {port: état}."""
     if construire(cible, 80) is None:
-        sys.exit("L'étape A n'est pas terminée : construire ne renvoie rien.")
+        sys.exit("L'étape A n'est pas terminée : construire renvoie encore None. Écrivez le paquet à la place de None, sur la ligne return.")
     for drapeaux, cas in ((0x12, "cas 2"), (0x14, "cas 3")):
         if interpreter(IP() / TCP(flags=drapeaux)) in (None, "?"):
             sys.exit(f"L'étape B n'est pas terminée : complétez le {cas} dans interpreter.")

@@ -50,6 +50,7 @@ Le nœud 4 est en pointillés : il n'existe pas au départ. Vous le brancherez �
 ## Comment ça marche
 
 - Chaque exercice a **un fichier** dans `travail/`. Cherchez les mentions `À COMPLÉTER`.
+- Une fonction rend ce qui est écrit après `return`. Tant qu'elle contient `return None`, elle ne rend rien, même si la ligne du dessus est juste.
 - **Copiez une seule commande à la fois** dans le terminal, et attendez son résultat avant la suivante.
 - `make check` montre où vous en êtes. `make check EX=2` explique ce qui reste à corriger dans l'exercice 2.
 - **Bloqué ?** `make rattrapage EX=2` charge la solution des exercices 1 à 2 que vous n'avez pas réussis.
@@ -132,6 +133,7 @@ make check EX=1
 **Où travailler :** vous complétez `travail/ex2_scanner.py`, puis vous le lancez sur le nœud 1.
 
 **Étape A.** Complétez `construire` : une couche IP vers `cible`, puis une couche TCP vers `port` avec le drapeau `"S"`.
+Écrivez ce paquet **à la place de `None`, sur la ligne `return`**.
 
 **Étape B.** Complétez `interpreter`. Cette fonction lit la réponse du serveur et la traduit en un mot :
 
@@ -184,8 +186,9 @@ make check EX=2
 **Où travailler :** vous complétez `travail/ex3_decouvrir.py`, puis vous le lancez sur le nœud 1.
 
 **Étape A.** Complétez `construire` : une trame Ethernet vers `ff:ff:ff:ff:ff:ff`, qui transporte une question ARP pour `reseau`.
+Écrivez cette trame **à la place de `None`, sur la ligne `return`**.
 
-**Étape B.** Complétez `relever` : ajoutez à la liste le couple (adresse IP, adresse MAC) de chaque réponse.
+**Étape B.** Complétez `relever` : à la place de `pass`, ajoutez à la liste le couple (adresse IP, adresse MAC) de chaque réponse.
 
 **Étape C.** Lancez le script **sur le nœud 1**, puis notez le nombre d'adresses dans `NOMBRE_ADRESSES` :
 

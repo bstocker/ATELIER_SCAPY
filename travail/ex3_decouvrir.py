@@ -12,7 +12,7 @@ RESEAU = "10.0.45.0/24"
 
 def construire(reseau):
     """Étape A. Renvoie une trame Ethernet envoyée à tout le monde, qui transporte une question ARP."""
-    # À COMPLÉTER : Ether(dst=...) / ARP(pdst=...)
+    # À COMPLÉTER : sur la ligne return, remplacez None par la trame Ether(dst=...) / ARP(pdst=...)
     return None
 
 
@@ -20,7 +20,7 @@ def relever(reponses):
     """Étape B. Transforme les réponses en liste de couples (adresse IP, adresse MAC)."""
     releve = []
     for envoye, recu in reponses:
-        # À COMPLÉTER : ajoutez à releve le couple (recu.psrc, recu.hwsrc)
+        # À COMPLÉTER : remplacez pass par la ligne qui ajoute à releve le couple (recu.psrc, recu.hwsrc)
         pass
     return releve
 
@@ -28,7 +28,7 @@ def relever(reponses):
 def scanner(reseau):
     """Déjà écrit : envoie la question et attend les réponses pendant 2 secondes."""
     if construire(reseau) is None:
-        sys.exit("L'étape A n'est pas terminée : construire ne renvoie rien.")
+        sys.exit("L'étape A n'est pas terminée : construire renvoie encore None. Écrivez la trame à la place de None, sur la ligne return.")
     reponses, _ = srp(construire(reseau), iface="eth0", timeout=2, verbose=0)
     if len(reponses) and not relever(reponses):
         sys.exit(f"{len(reponses)} réponses reçues, mais l'étape B n'est pas terminée : relever renvoie une liste vide.")

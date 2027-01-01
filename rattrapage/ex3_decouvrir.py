@@ -26,7 +26,7 @@ def relever(reponses):
 def scanner(reseau):
     """Déjà écrit : envoie la question et attend les réponses pendant 2 secondes."""
     if construire(reseau) is None:
-        sys.exit("L'étape A n'est pas terminée : construire ne renvoie rien.")
+        sys.exit("L'étape A n'est pas terminée : construire renvoie encore None. Écrivez la trame à la place de None, sur la ligne return.")
     reponses, _ = srp(construire(reseau), iface="eth0", timeout=2, verbose=0)
     if len(reponses) and not relever(reponses):
         sys.exit(f"{len(reponses)} réponses reçues, mais l'étape B n'est pas terminée : relever renvoie une liste vide.")
