@@ -3,9 +3,10 @@
 Sur le nœud 1 :  python3 travail/ex2_scanner.py
 Autre cible :    python3 travail/ex2_scanner.py ADRESSE PORT PORT PORT
 """
+import os
 import sys
 
-from scapy.all import IP, TCP, sr1
+from scapy.all import IP, TCP, conf, sr1
 
 # L'adresse du nœud 2.
 CIBLE = "10.0.45.5"
@@ -51,6 +52,10 @@ OUVERTS_GOOGLE = []
 if __name__ == "__main__":
     cible = sys.argv[1] if len(sys.argv) > 1 else CIBLE
     ports = [int(p) for p in sys.argv[2:]] or PORTS
+    if os.geteuid() != 0:
+        sys.exit("Envoyer des trames demande les droits d'administrateur : ajoutez sudo devant la commande, ou passez sur le nœud 1.")
+    if conf.route.route(cible, verbose=0)[0] == conf.loopback_name:
+        sys.exit(f"{cible} est inaccessible d'ici : les nœuds n'ont pas Internet. Tapez exit, puis relancez avec sudo dans le Codespace.")
     print(f"Scan des ports de {cible}")
     for port, etat in scanner(cible, ports).items():
         print(f"  port {port:<5} {etat}")

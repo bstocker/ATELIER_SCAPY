@@ -152,14 +152,22 @@ python3 travail/ex2_scanner.py
 
 📸 **Discord :** une capture du scan du nœud 2, dans le canal général de ce Discord.
 
-**Étape D.** Quels ports sont ouverts sur le serveur DNS de Google ? Lancez cette commande **dans le terminal du Codespace**,
-car les nœuds n'ont pas Internet. Notez le résultat dans `OUVERTS_GOOGLE` :
+**Étape D.** Quels ports sont ouverts sur le serveur DNS de Google, à l'adresse `8.8.8.8` ? Les nœuds n'ont pas Internet :
+ce scan part donc **du Codespace**. Sortez d'abord du nœud 1. Le `[nœud 1]` disparaît du début de la ligne :
+
+```bash
+exit
+```
+
+Lancez ensuite le scan, avec `sudo`. L'adresse est dans la commande, ne changez pas `CIBLE` dans le fichier :
 
 ```bash
 sudo python3 travail/ex2_scanner.py 8.8.8.8 53 80 443
 ```
 
-**Étape E.** Vérifiez :
+Notez les ports ouverts dans `OUVERTS_GOOGLE`.
+
+**Étape E.** Toujours dans le Codespace, vérifiez :
 
 ```bash
 make check EX=2
@@ -169,7 +177,7 @@ make check EX=2
 
 - Un paquet IP / UDP vers le port 53 s'écrit `IP(dst="10.0.45.5") / UDP(dport=53)`. Adaptez-le à TCP, et ajoutez `flags="S"`.
 - Cas 3 : copiez les deux lignes `if` et `return` du cas 2, puis changez le nombre et le mot. Gardez le même décalage à gauche.
-- `Operation not permitted` : vous avez lancé le script dans le Codespace sans `sudo`.
+- « 8.8.8.8 est inaccessible d'ici » : vous êtes encore sur le nœud 1. Tapez `exit`.
 </details>
 
 ### Exercice 3 : découvrir le réseau
