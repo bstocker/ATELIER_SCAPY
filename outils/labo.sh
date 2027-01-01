@@ -2,16 +2,21 @@
 # Le laboratoire : un petit réseau virtuel, dans votre Codespace, sans accès à Internet.
 #   noeud1 10.0.45.4   noeud2 10.0.45.5   noeud3 10.0.45.6   noeud4 10.0.45.7   passerelle 10.0.45.1
 # Chaque nœud est un « espace réseau » Linux (ip netns) : il a sa carte eth0, sa MAC et son adresse IP.
-set -euo pipefail
+set -Eeuo pipefail
 ICI=$(cd "$(dirname "$0")" && pwd)
 RACINE=$(dirname "$ICI")
+trap 'echo "Le laboratoire a échoué à la ligne $LINENO : $BASH_COMMAND"' ERR
 
 existe() { ip netns list 2>/dev/null | grep -qw "$1"; }
 
 ajouter() {   # ajouter 1  ->  noeud1, 10.0.45.4, 02:42:0a:00:2d:04
   local n=$1 h=$(( $1 + 3 ))
   ip netns add "noeud$n"
-  ip link add eth0 netns "noeud$n" type veth peer name "port$n" netns commutateur
+  # Le câble est créé dans le commutateur, puis une extrémité part dans le nœud et y prend le nom eth0.
+  # Créé directement sous ce nom, il entrerait en conflit avec la carte eth0 du Codespace.
+  ip -n commutateur link add "port$n" type veth peer name "cable$n"
+  ip -n commutateur link set "cable$n" netns "noeud$n"
+  ip -n "noeud$n" link set "cable$n" name eth0
   ip -n "noeud$n" link set lo up
   ip netns exec "noeud$n" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 2>/dev/null || true
   ip -n "noeud$n" link set eth0 address "02:42:0a:00:2d:0$h"
